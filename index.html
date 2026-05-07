@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>香港催眠訓練學院 - 催眠運動教練 (CIC) 筆試</title>
+
+    <style>
+
+        body {
+
+            font-family: "Microsoft JhengHei", Arial, sans-serif;
+
+            background-color: #f4f7f6;
+
+            color: #333;
+
+            line-height: 1.6;
+
+            margin: 0;
+
+            padding: 20px;
+
+        }
+
+        .container {
+
+            max-width: 800px;
+
+            background: #fff;
+
+            margin: auto;
+
+            padding: 30px;
+
+            border-radius: 8px;
+
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+
+        }
+
+        header {
+
+            text-align: center;
+
+            border-bottom: 2px solid #0056b3;
+
+            margin-bottom: 30px;
+
+            padding-bottom: 10px;
+
+        }
+
+        h1 { color: #0056b3; margin-bottom: 5px; }
+
+        .info-section { margin-bottom: 20px; font-weight: bold; }
+
+        .question {
+
+            margin-bottom: 25px;
+
+            padding: 15px;
+
+            border-left: 5px solid #0056b3;
+
+            background: #fafafa;
+
+        }
+
+        .options label {
+
+            display: block;
+
+            margin: 8px 0;
+
+            cursor: pointer;
+
+        }
+
+        button {
+
+            display: block;
+
+            width: 100%;
+
+            padding: 15px;
+
+            background-color: #0056b3;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 5px;
+
+            font-size: 18px;
+
+            cursor: pointer;
+
+            margin-top: 20px;
+
+        }
+
+        button:hover { background-color: #004494; }
+
+        #result {
+
+            margin-top: 30px;
+
+            padding: 20px;
+
+            text-align: center;
+
+            font-size: 20px;
+
+            font-weight: bold;
+
+            display: none;
+
+            border-radius: 5px;
+
+        }
+
+        .correct { color: #155724; background-color: #d4edda; }
+
+        .wrong { color: #721c24; background-color: #f8d7da; }
+
+        input[type="text"] {
+
+            padding: 8px;
+
+            width: 200px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 4px;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+
+<div class="container">
+
+    <header>
+
+        <h1>香港催眠訓練學院</h1>
+
+        <h3>催眠運動教練 (CIC) 筆試考核</h3>
+
+    </header>
+
+
+
+    <div class="info-section">
+
+        考生姓名：<input type="text" id="studentName" placeholder="請輸入姓名">
+
+    </div>
+
+
+
+    <form id="quizForm">
+
+        <div id="questionsContainer"></div>
+
+        <button type="button" onclick="calculateScore()">提交考核結果 Submit</button>
+
+    </form>
+
+
+
+    <div id="result"></div>
+
+</div>
+
+
+
+<script>
+
+    const questions = [
+
+        { q: "催眠狀態最常與哪種腦波相關聯？", a: ["Beta", "Alpha/Theta", "Gamma", "Delta"], c: 1 },
+
+        { q: "在催眠中，我們主要與大腦的哪個部分溝通？", a: ["意識", "潛意識", "腦髓", "運動皮質"], c: 1 },
+
+        { q: "下列哪一項「不是」催眠的常見現象？", a: ["時間扭曲", "痛覺減退", "完全失去意志控制", "高度專注"], c: 2 },
+
+        { q: "催眠誘導的主要目的是：", a: ["測試智力", "幫助個案進入放鬆狀態", "讓運動員昏迷", "評估肌肉"], c: 1 },
+
+        { q: "關於催眠感受性，下列何者正確？", a: ["只有意志薄弱的人能被催眠", "每個人感受度與速度不同", "運動員無法被催眠", "隨年齡增長消失"], c: 1 },
+
+        { q: "誰被譽為現代臨床催眠之父？", a: ["佛洛伊德", "米爾頓·艾瑞克森", "皮亞傑", "班度拉"], c: 1 },
+
+        { q: "在運動心理中，「心錨」的主要作用是：", a: ["增加體重感", "快速喚回巔峰狀態", "記錄數據", "防止傷害"], c: 1 },
+
+        { q: "設立心錨的最佳時機是在什麼狀態？", a: ["極度疲勞", "巔峰狀態(Peak State)", "睡覺時", "挫折時"], c: 1 },
+
+        { q: "「意像訓練」的主要功能是：", a: ["強化神經肌肉路徑", "取代體力訓練", "打發時間", "測試眼力"], c: 0 },
+
+        { q: "「心流狀態」通常描述運動員：", a: ["壓力大", "身心合一且自動化", "肌肉無力", "深睡中"], c: 1 },
+
+        { q: "如何測試心錨是否成功設立？", a: ["看是否睡著", "使用觸發信號觀察反應", "問教練名字", "賽後測試"], c: 1 },
+
+        { q: "當運動員因壓力出錯時，心錨可以：", a: ["忘記規則", "切換回冷靜自信", "增加手抖", "停止比賽"], c: 1 },
+
+        { q: "有效的運動催眠暗示語是：", a: ["我不會射偏", "我感到強大且精準", "我希望贏", "不要緊張"], c: 1 },
+
+        { q: "暗示語中避免使用「不」或「不要」是因為：", a: ["潛意識難處理否定詞", "字數太短", "沒禮貌", "法律規定"], c: 0 },
+
+        { q: "「故事模式」是指：", a: ["說故事給客人聽", "禮物包裝", "幫助入睡", "壓抑情緒"], c: 1 },
+
+        { q: "催眠暗示語的特點應該是：", a: ["過去式與負面", "現在式與正面肯定", "複雜難懂", "教練暗號"], c: 1 },
+
+        { q: "處理「賽前焦慮」的重點在於：", a: ["壓抑情緒", "轉化為動力與專注", "進入睡眠", "視為不正常"], c: 1 },
+
+        { q: "「漸進式肌肉放鬆法」 常用於：", a: ["提高心跳", "誘導放鬆釋放張力", "增加爆發力", "測試柔軟度"], c: 1 },
+
+        { q: "引導「深呼吸」與放鬆全身通常是在：", a: ["賽後慶祝", "催眠初期的誘導", "體能測試", "準備睡覺"], c: 1 },
+
+        { q: "如果運動員在催眠中想直接睡著，教練應：", a: ["讓其睡到隔天", "引導其專注於教練聲音", "大聲驚醒", "離開房間"], c: 1 },
+
+        { q: "意像訓練中看到的畫面應該是：", a: ["失敗動作", "模糊黑白", "清晰且成功的過程", "與運動無關"], c: 2 },
+
+        { q: "結束催眠恢復清醒的方法：", a: ["拍打臉部", "數1到5暗示清醒", "關掉燈光", "自行醒來"], c: 1 },
+
+        { q: "若運動員說「感覺不到手」，這表示：", a: ["受傷了", "進入深度放鬆/催眠", "開玩笑", "技術錯誤"], c: 1 },
+
+        { q: "教練給予暗示的語氣應保持：", a: ["憤怒大聲", "充滿懷疑", "自信平穩有節奏", "快速急促"], c: 2 },
+
+        { q: "催眠師是否具備診斷精神疾病權利？", a: ["具備", "不具備", "視級別而定", "只要同意"], c: 1 },
+
+        { q: "對於個案私隱資料應：", a: ["社群分享", "嚴格保密", "告訴對手", "不處理"], c: 1 },
+
+        { q: "催眠教練的主要角色是：", a: ["控制思想", "協助開發潛能", "取代體能教練", "決定上場"], c: 1 },
+
+        { q: "哪種情況不適合進行催眠誘導？", a: ["壓力大", "患有思覺失調未經評估", "想升自信", "想改睡眠"], c: 1 },
+
+        { q: "若個案轉化為自然睡眠通常是因為：", a: ["靈魂出竅", "太舒服了", "機器故障", "技術太強"], c: 1 },
+
+        { q: "執業時的第一優先考量是：", a: ["好玩", "個案安全與福祉", "名聲", "費用"], c: 1 }
+
+    ];
+
+
+
+    const container = document.getElementById('questionsContainer');
+
+
+
+    questions.forEach((item, index) => {
+
+        let qDiv = document.createElement('div');
+
+        qDiv.className = 'question';
+
+        let optionsHtml = item.a.map((opt, i) => `
+
+            <label>
+
+                <input type="radio" name="q${index}" value="${i}"> ${String.fromCharCode(65+i)}) ${opt}
+
+            </label>
+
+        `).join('');
+
+        
+
+        qDiv.innerHTML = `<p><strong>${index + 1}. ${item.q}</strong></p><div class="options">${optionsHtml}</div>`;
+
+        container.appendChild(qDiv);
+
+    });
+
+
+
+    function calculateScore() {
+
+        const name = document.getElementById('studentName').value;
+
+        if(!name) {
+
+            alert("請先輸入考生姓名。");
+
+            return;
+
+        }
+
+
+
+        let score = 0;
+
+        questions.forEach((item, index) => {
+
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+
+            if (selected && parseInt(selected.value) === item.c) {
+
+                score++;
+
+            }
+
+        });
+
+
+
+        const resultDiv = document.getElementById('result');
+
+        const percentage = Math.round((score / questions.length) * 100);
+
+        resultDiv.style.display = 'block';
+
+        
+
+        let status = percentage >= 70 ? "合格 (Passed)" : "不合格 (Failed)";
+
+        resultDiv.className = percentage >= 70 ? 'correct' : 'wrong';
+
+        
+
+        resultDiv.innerHTML = `
+
+            考生：${name} <br>
+
+            考核得分：${score} / ${questions.length} (${percentage}%) <br>
+
+            結果：${status}
+
+        `;
+
+        window.scrollTo(0, document.body.scrollHeight);
+
+    }
+
+</script>
+
+
+
+</body>
+
+</html>
